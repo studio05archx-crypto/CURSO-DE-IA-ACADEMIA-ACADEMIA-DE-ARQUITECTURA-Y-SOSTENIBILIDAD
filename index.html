@@ -1,0 +1,714 @@
+<html class="dark" lang="es"><head></head><body class="bg-background text-on-surface selection:bg-primary/30 selection:text-white">```html
+
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AAS - IA Generativa para Arquitectos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#e2e3e0",
+                        "on-tertiary-fixed": "#002114",
+                        "on-secondary": "#2f3130",
+                        "outline-variant": "#3e4941",
+                        "inverse-surface": "#e2e3e0",
+                        "surface-container": "#1e201f",
+                        "on-error": "#690005",
+                        "primary-container": "#3ca270",
+                        "tertiary": "#45dfa4",
+                        "surface-container-low": "#1a1c1b",
+                        "error-container": "#93000a",
+                        "surface-variant": "#333534",
+                        "surface-container-lowest": "#0d0f0e",
+                        "on-primary-container": "#00311c",
+                        "on-tertiary-container": "#003120",
+                        "secondary-container": "#454746",
+                        "on-secondary-container": "#b5b5b3",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "primary-fixed": "#92f7be",
+                        "surface-tint": "#76daa3",
+                        "on-primary-fixed": "#002111",
+                        "inverse-on-surface": "#2f3130",
+                        "secondary-fixed": "#e2e3e0",
+                        "on-tertiary": "#003825",
+                        "surface-bright": "#383a38",
+                        "on-primary": "#003921",
+                        "primary": "#76daa3",
+                        "surface": "#121413",
+                        "inverse-primary": "#006d44",
+                        "surface-container-high": "#282a29",
+                        "tertiary-fixed-dim": "#45dfa4",
+                        "on-surface": "#e2e3e0",
+                        "outline": "#88948a",
+                        "on-primary-fixed-variant": "#005232",
+                        "surface-container-highest": "#333534",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#68fcbf",
+                        "on-surface-variant": "#bdcabf",
+                        "primary-fixed-dim": "#76daa3",
+                        "secondary": "#c6c7c5",
+                        "secondary-fixed-dim": "#c6c7c5",
+                        "surface-dim": "#121413",
+                        "on-secondary-fixed": "#1a1c1b",
+                        "tertiary-container": "#00a574",
+                        "background": "#121413",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed-variant": "#454746"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "section-gap": "120px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-md": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .glow-btn {
+            box-shadow: 0 0 15px rgba(118, 218, 163, 0.4);
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 15px rgba(118, 218, 163, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(118, 218, 163, 0.7); }
+            100% { box-shadow: 0 0 15px rgba(118, 218, 163, 0.4); }
+        }
+        .glass-nav {
+            background: rgba(18, 20, 19, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(118, 218, 163, 0.1);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(118, 218, 163, 0.08) 0%, rgba(18, 20, 19, 0) 70%);
+        }
+        .bento-card {
+            background: #1e201f;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .bento-card:hover {
+            border-color: rgba(118, 218, 163, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.5);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #76daa3;
+            transition: width 0.3s ease;
+        }
+        .nav-link.active::after, .nav-link:hover::after {
+            width: 100%;
+        }
+        .syllabus-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .syllabus-item:hover {
+            background: #282a29;
+        }
+        .sticky-enroll {
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sticky-enroll.visible {
+            transform: translateY(0);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+<!-- Sticky Enroll CTA (Bottom Bar) -->
+<div class="sticky-enroll fixed bottom-0 left-0 right-0 z-[60] bg-surface-container-high border-t border-primary/20 py-4 px-margin-desktop shadow-2xl" id="stickyCTA">
+<div class="max-w-container-max mx-auto flex items-center justify-between gap-4">
+<div class="hidden sm:block">
+<p class="font-bold text-primary">Inscripciones Abiertas 2026</p>
+<p class="text-xs text-on-surface-variant">Cupos limitados para el Ecosistema Nano Banana</p>
+</div>
+<div class="flex items-center gap-4 w-full sm:w-auto">
+<a class="glow-btn flex-1 sm:flex-none bg-primary text-on-primary px-8 py-3 rounded-lg font-bold text-sm text-center hover:brightness-110 active:scale-95 transition-all" href="#pricing">
+                Inscribirme ahora
+            </a>
+<button class="p-3 border border-white/10 rounded-lg hover:bg-white/5 transition-all" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+<span class="material-symbols-outlined block">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+<header class="fixed w-full top-0 z-50 glass-nav">
+<nav class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-20">
+<div class="flex items-center gap-10">
+<a class="block h-10" href="#">
+<img alt="AAS Logo" class="h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM5f1PMgpm8Ggy3kUDeiLLuPeJbuPV_mjiIcUrhbhSD5N1ft-1xr9-xqFgpclYP73mHOn7bx99YwmPQ8w6Z60eo5RHN6v5nq3PYeX91M-ucqMrhTN7f_64UYL__rAs0cIvtlSgISjkZouo037iWx_rgq8SjoPyrNL_z5RMePYvWZWE5yzi-IRmI-dElYGIBrUB4vkkxuhPAv--c3pihYV3iZP9RJwehAsDUvO2e82pT89c5PCaCmPFMclQRvY7MoGgDn0ohPOfIQ7y"/>
+</a>
+<div class="hidden lg:flex gap-8">
+<a class="nav-link font-label-caps text-[11px] uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors active" href="#overview">Overview</a>
+<a class="nav-link font-label-caps text-[11px] uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#process">Process</a>
+<a class="nav-link font-label-caps text-[11px] uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#syllabus">Syllabus</a>
+<a class="nav-link font-label-caps text-[11px] uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#tools">Tools</a>
+<a class="nav-link font-label-caps text-[11px] uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#instructor">Instructor</a>
+<a class="nav-link font-label-caps text-[11px] uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#pricing">Registration</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<a class="hidden sm:flex items-center gap-2 text-primary hover:text-primary-fixed-dim transition-colors" href="https://wa.me/593968213286?text=Hola,%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20curso%20de%20IA%20Aplicada%20a%20la%20Arquitectura." target="_blank">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="font-label-caps text-[11px]">WhatsApp</span>
+</a>
+<button class="bg-primary/10 border border-primary/30 text-primary px-5 py-2.5 rounded-lg font-label-caps text-[11px] font-bold hover:bg-primary hover:text-on-primary transition-all duration-300">
+                @ia_para_arquitectos_ec
+            </button>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden" id="overview">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent z-10"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/40 z-10"></div>
+<img alt="Architectural visual" class="w-full h-full object-cover opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyaVd_oQLLo2Zbv1XUFQG4oRer0GUCwXIODxi8ZdzgoiKHDtYzuZfP1i8shYE9F5pedNt2ftUC3FCX0-0XQqmtSRsuwsmZJmLHGgaxjYBlPhrSuFafrTWJUCN2m_WGOtDAKVx0DyAras_kEKjS0RYYh0sYIVrkcrJD4_zEvTigj9e_adqQqbNoR8JLbzuvIiyK1-Jww3ktCwIeV7gP4YcVR5qk_1p82l029ub8Pw_Che4LvtJ0IPOdwysdYjuWUf2Yf1a-2XgnfODU"/>
+</div>
+<div class="container-max mx-auto px-margin-desktop relative z-20 py-section-gap">
+<div class="max-w-4xl">
+<div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-8 float-anim">
+<span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-primary font-label-caps text-[10px] uppercase tracking-[0.2em] font-bold">Inscripciones Abiertas — Ciclo 2026</span>
+</div>
+<h1 class="font-display-lg text-[40px] sm:text-display-lg lg:text-[72px] mb-8 leading-[1.05] tracking-tight uppercase">
+                    IA APLICADA A LA ARQUITECTURA: <br class="hidden lg:block"/> <span class="text-primary italic">PROMPT ENGINEERING Y VISUALIZACIÓN</span>
+</h1>
+<div class="p-6 bg-white/5 border-l-4 border-primary rounded-r-xl backdrop-blur-md max-w-2xl mb-10">
+<p class="font-body-lg text-white mb-2 font-semibold">Transforma tu Forma de Proyectar</p>
+<p class="text-on-surface-variant font-body-md leading-relaxed">
+                        10 clases intensivas (20 horas totales) diseñadas para transformar tu proceso creativo: de la idea a la post-producción fotorrealista en segundos.
+                    </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-5">
+<a class="glow-btn bg-primary text-on-primary px-12 py-5 rounded-xl font-bold text-lg text-center hover:scale-[1.02] transition-all" href="#pricing">
+                        Inscribirme ahora
+                    </a>
+<a class="group flex items-center justify-center gap-3 border border-white/20 px-10 py-5 rounded-xl font-bold text-lg hover:bg-white/5 transition-all" href="#syllabus">
+                        Ver Temario
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Scroll indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+<span class="text-[10px] font-label-caps uppercase tracking-widest">Scroll</span>
+<div class="w-px h-10 bg-gradient-to-b from-primary to-transparent"></div>
+</div>
+</section>
+<!-- Methodology Section -->
+<section class="py-section-gap bg-surface-container-lowest" id="process">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end mb-20">
+<div class="lg:col-span-8">
+<span class="text-primary font-label-caps text-xs tracking-widest block mb-4">WORKFLOW OPTIMIZADO</span>
+<h2 class="font-headline-lg text-[48px] leading-tight">De la Idea a la Realidad en <br class="hidden sm:block"/> Tiempos Record</h2>
+</div>
+<div class="lg:col-span-4 lg:text-right">
+<p class="text-on-surface-variant text-body-md">Utilizamos los últimos avances en Stable Diffusion y modelos generativos específicos para diseño.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+<!-- Connector Line (Hidden on Mobile) -->
+<div class="hidden md:block absolute top-1/3 left-1/4 right-1/4 h-px border-t border-dashed border-primary/20 z-0"></div>
+<div class="group relative z-10">
+<div class="absolute -top-4 -left-4 w-12 h-12 rounded-full bg-surface-container-high border border-primary/30 flex items-center justify-center font-display-lg text-xl text-primary shadow-lg">01</div>
+<div class="bento-card overflow-hidden rounded-2xl mb-8">
+<div class="relative overflow-hidden aspect-[4/5]">
+<img alt="Sketch to Render" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWz4iYdQXdLMQWgRzzB7O6nV7zLcXMlaBb1ilVoa8nODHX17lfFqFkg-V5h4xJ5WtCXaEQfdbDW3bJkl_7F1kpwiCZ8j9TAsuvUs0zn4TDEBZ3LeCW2zBIzxJV01Ukptw9MYGN12QRmShssTtnFJEzqIIORK_jFC1zlBxDok2vu6_UrqAUJdkVlholGtRo8q9ej4w-i3SLAXQfG4zPJf9idMQ1HsBea0LSRiQNtos5XbqnfN8myrin6tJ7EXFHlu6BXQCt-ZDEY6He"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-xs text-primary font-bold uppercase">Ver Ejemplo de Caso</span>
+</div>
+</div>
+</div>
+<h4 class="font-headline-md text-2xl mb-3">Sketch to Render</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4">Transforma bocetos primarios en visualizaciones fotorrealistas respetando la intención volumétrica original.</p>
+<a class="text-primary text-xs font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all" href="#">Ver Más <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+</div>
+<div class="group relative z-10">
+<div class="absolute -top-4 -left-4 w-12 h-12 rounded-full bg-surface-container-high border border-primary/30 flex items-center justify-center font-display-lg text-xl text-primary shadow-lg">02</div>
+<div class="bento-card overflow-hidden rounded-2xl mb-8">
+<div class="relative overflow-hidden aspect-[4/5]">
+<img alt="3D Conversion" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKuchctRErvUlItPN9guEvy62Wpf0jkvpXrQY7LDDYDpUJYfCjyubrBCGZvzFy36w2BxbYZwJH_iBItIJZsVZheBYCNZSlRuOmS4VOIIeQXsoOq5Lfg-InsxU8u8szoiYKWc3NFSLSda4IdqfFBvdPh_ASWYoFEb1TFvPS_lMjdee2qgtmQMobq8JZVfmCfBgQ-QctSxrQ--gbg9wYB17A9CqUdrcguZtXWtcm_lx3Ka58Md9MjI-oy2yPGPXIOb4dHGN5oJTZLPII"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-xs text-primary font-bold uppercase">Malla 3D Generativa</span>
+</div>
+</div>
+</div>
+<h4 class="font-headline-md text-2xl mb-3">3D Conversion</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4">Aprovecha Tripo 3D para generar activos volumétricos complejos a partir de imágenes o texto en minutos.</p>
+<a class="text-primary text-xs font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all" href="#">Ver Más <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+</div>
+<div class="group relative z-10">
+<div class="absolute -top-4 -left-4 w-12 h-12 rounded-full bg-surface-container-high border border-primary/30 flex items-center justify-center font-display-lg text-xl text-primary shadow-lg">03</div>
+<div class="bento-card overflow-hidden rounded-2xl mb-8">
+<div class="relative overflow-hidden aspect-[4/5]">
+<img alt="Environmental Transitions" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyaVd_oQLLo2Zbv1XUFQG4oRer0GUCwXIODxi8ZdzgoiKHDtYzuZfP1i8shYE9F5pedNt2ftUC3FCX0-0XQqmtSRsuwsmZJmLHGgaxjYBlPhrSuFafrTWJUCN2m_WGOtDAKVx0DyAras_kEKjS0RYYh0sYIVrkcrJD4_zEvTigj9e_adqQqbNoR8JLbzuvIiyK1-Jww3ktCwIeV7gP4YcVR5qk_1p82l029ub8Pw_Che4LvtJ0IPOdwysdYjuWUf2Yf1a-2XgnfODU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-xs text-primary font-bold uppercase">Control de Atmósferas</span>
+</div>
+</div>
+</div>
+<h4 class="font-headline-md text-2xl mb-3">Post-Producción</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4">Controla iluminación, vegetación y entornos urbanos mediante el uso avanzado de Inpainting y Outpainting.</p>
+<a class="text-primary text-xs font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all" href="#">Ver Más <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- Value Propositions -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bento-card p-10 rounded-2xl flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-3xl">video_chat</span>
+</div>
+<h3 class="font-headline-md text-xl mb-3">Formación 100% Viva</h3>
+<p class="text-on-surface-variant text-sm">Sesiones interactivas por Google Meet con resolución de dudas al instante. No son videos grabados.</p>
+</div>
+<div class="bento-card p-10 rounded-2xl flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-3xl">forum</span>
+</div>
+<h3 class="font-headline-md text-xl mb-3">Comunidad Discord</h3>
+<p class="text-on-surface-variant text-sm">Canales exclusivos para soporte técnico, networking y actualizaciones post-curso permanentes.</p>
+</div>
+<div class="bento-card p-10 rounded-2xl flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-3xl">verified</span>
+</div>
+<h3 class="font-headline-md text-xl mb-3">Certificación AAS</h3>
+<p class="text-on-surface-variant text-sm">Aval académico de Architectural AI Solutions tras completar el proyecto integrador final.</p>
+</div>
+</div>
+</section>
+<!-- Resource Library Section -->
+<section class="py-section-gap bg-surface-container relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/3 h-full bg-primary/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2"></div>
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-col lg:flex-row items-center gap-16">
+<div class="lg:w-1/2">
+<div class="inline-block px-3 py-1 bg-primary/20 rounded text-primary font-label-caps text-[10px] mb-6">ASSETS INCLUIDOS</div>
+<h2 class="font-headline-lg text-[42px] leading-tight mb-8">Librería de Recursos<br/>Exclusiva</h2>
+<p class="font-body-lg text-on-surface-variant mb-10">Te entregamos el ecosistema completo para que no empieces de cero. Acceso ilimitado a nuestra bóveda de activos optimizados.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="p-5 bg-white/5 border border-white/10 rounded-xl hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary mb-3">terminal</span>
+<h5 class="font-bold mb-2">Prompt Vault</h5>
+<p class="text-xs text-on-surface-variant">Estructuras probadas para Claude 3.5 y Midjourney v6.</p>
+</div>
+<div class="p-5 bg-white/5 border border-white/10 rounded-xl hover:border-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary mb-3">texture</span>
+<h5 class="font-bold mb-2">Material Kits</h5>
+<p class="text-xs text-on-surface-variant">Mapas de texturas PBR generados con IA para tus motores de render.</p>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2">
+<div class="relative">
+<img alt="Moodboards" class="w-full h-auto rounded-3xl shadow-2xl border border-white/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATnWQ3tUmSf0g3B5XoU5XPmGunfDrb4s8XoyEW_VyA43Jr7_vMB_RfBHiKG3-WRWvNs3K1XwJ1aLPI1iRt2lNYmvVDGz4o3ZEZBZnNbtI7NTpfp1cY0cEIxrcK3xuK7XcyAyghJJsA8MoS1IcNVN42_mOHAvrCW3trSqMEJTsq4C6CKXYCzrcriXXzGuSikZw8ldhsCiF8PM11qToVr_XbjNRPpPBmpM5PFOCiew1VwU0AyGkDy2h05M1Ih6AvgkkLfPoJuM1va0eu"/>
+<div class="absolute -bottom-6 -left-6 p-4 bg-primary rounded-2xl shadow-xl hidden sm:block">
+<p class="text-on-primary font-bold text-xs uppercase tracking-tighter italic">Student Tools Pack v2.0</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Syllabus Section -->
+<section class="py-section-gap bg-surface-container-lowest" id="syllabus">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<span class="text-primary font-label-caps text-xs tracking-[0.3em] block mb-4">DETALLE DEL PROGRAMA</span>
+<h2 class="font-headline-lg text-4xl">10 Sesiones de Especialización</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Session Item -->
+<div class="syllabus-item bento-card p-6 rounded-xl flex gap-6">
+<div class="shrink-0 w-12 h-12 rounded-lg bg-surface-container-high border border-primary/20 flex items-center justify-center font-display-lg text-lg text-primary/60">01</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-lg">Ecosistema Nano Banana</h4>
+<span class="text-[10px] font-label-caps text-primary px-2 py-0.5 bg-primary/10 rounded uppercase">Contexto</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-3">Configuración de herramientas y fundamentos de la IA en la práctica real.</p>
+<div class="flex items-center gap-2 text-[11px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">bolt</span> OUTCOME: Entorno de trabajo profesional configurado.
+                        </div>
+</div>
+</div>
+<div class="syllabus-item bento-card p-6 rounded-xl flex gap-6">
+<div class="shrink-0 w-12 h-12 rounded-lg bg-surface-container-high border border-primary/20 flex items-center justify-center font-display-lg text-lg text-primary/60">02</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-lg">Prompt Engineering</h4>
+<span class="text-[10px] font-label-caps text-primary px-2 py-0.5 bg-primary/10 rounded uppercase">Técnica</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-3">Uso de Claude y Kimi AI para estructurar ideas y variables técnicas arquitectónicas.</p>
+<div class="flex items-center gap-2 text-[11px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">bolt</span> OUTCOME: Diccionario de prompts técnicos personal.
+                        </div>
+</div>
+</div>
+<div class="syllabus-item bento-card p-6 rounded-xl flex gap-6">
+<div class="shrink-0 w-12 h-12 rounded-lg bg-surface-container-high border border-primary/20 flex items-center justify-center font-display-lg text-lg text-primary/60">03</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-lg">Moodboarding &amp; Concept</h4>
+<span class="text-[10px] font-label-caps text-primary px-2 py-0.5 bg-primary/10 rounded uppercase">Creatividad</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-3">Generación de atmósferas y síntesis visual mediante Mixboard.</p>
+<div class="flex items-center gap-2 text-[11px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">bolt</span> OUTCOME: Tableros conceptuales de alta fidelidad.
+                        </div>
+</div>
+</div>
+<div class="syllabus-item bento-card p-6 rounded-xl flex gap-6">
+<div class="shrink-0 w-12 h-12 rounded-lg bg-surface-container-high border border-primary/20 flex items-center justify-center font-display-lg text-lg text-primary/60">04</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-lg">Modelado 3D Asistido</h4>
+<span class="text-[10px] font-label-caps text-primary px-2 py-0.5 bg-primary/10 rounded uppercase">Producción</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-3">Integración de Tripo 3D para flujos de trabajo BIM tradicionales.</p>
+<div class="flex items-center gap-2 text-[11px] font-bold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">bolt</span> OUTCOME: Activos 3D optimizados para modelado.
+                        </div>
+</div>
+</div>
+<!-- More sessions hidden for visual brevity in this template, following same pattern -->
+<div class="syllabus-item bento-card p-6 rounded-xl flex gap-6 lg:col-span-2 justify-center border-dashed border-primary/30 bg-primary/5">
+<span class="text-sm text-primary font-bold">Ver las 10 sesiones detalladas</span>
+<span class="material-symbols-outlined text-primary">keyboard_arrow_down</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Tools Section -->
+<section class="py-section-gap" id="tools">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<span class="text-primary font-label-caps text-xs block mb-4 uppercase tracking-[0.2em]">TECNOLOGÍA</span>
+<h2 class="font-headline-lg text-3xl">Stack que dominarás</h2>
+</div>
+<div class="flex flex-wrap justify-center gap-4">
+<div class="px-8 py-6 bento-card rounded-xl text-center group cursor-default">
+<p class="text-primary font-bold text-lg group-hover:scale-110 transition-transform">Nano Banana</p>
+</div>
+<div class="px-8 py-6 bento-card rounded-xl text-center group cursor-default">
+<p class="text-primary font-bold text-lg group-hover:scale-110 transition-transform">Mixboard</p>
+</div>
+<div class="px-8 py-6 bento-card rounded-xl text-center group cursor-default">
+<p class="text-primary font-bold text-lg group-hover:scale-110 transition-transform">Tripo 3D</p>
+</div>
+<div class="px-8 py-6 bento-card rounded-xl text-center group cursor-default">
+<p class="text-primary font-bold text-lg group-hover:scale-110 transition-transform">SketchUp Free</p>
+</div>
+<div class="px-8 py-6 bento-card rounded-xl text-center group cursor-default">
+<p class="text-primary font-bold text-lg group-hover:scale-110 transition-transform">Claude 3.5</p>
+</div>
+<div class="px-8 py-6 bento-card rounded-xl text-center group cursor-default">
+<p class="text-primary font-bold text-lg group-hover:scale-110 transition-transform">Kimi AI</p>
+</div>
+<div class="px-8 py-6 bento-card rounded-xl text-center group cursor-default">
+<p class="text-primary font-bold text-lg group-hover:scale-110 transition-transform">Gemini Gems</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Instructor Section -->
+<section class="py-section-gap bg-surface-container-low relative" id="instructor">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-col lg:flex-row items-center gap-20">
+<div class="lg:w-1/2 relative group">
+<div class="absolute -inset-4 bg-primary/20 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative overflow-hidden rounded-3xl border border-white/10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.7)]">
+<img alt="Arq. Alexis Guillermo Albán Guanooluisa" class="w-full h-[600px] object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCayuN97FnwxnScc_278Pc90c0EMPwSxZ80ilxx_YrACi_Yz6V234TKgMdW0Nf7HTaeDjr-tn_5PjPr6qE03zRr4t5y19KREZKn3P485jNTbbqhKlW5oaiPJ1SA19zocRonD-4ksJIylc5BOLTl-bevLKrzvxjaOhe-OqQgT6TRaQEPMzp8skMMwRBPiicBRdk_t38bQKs0MUaWvsGfJcAz9vl3W0s_q29TBKG8E4It5LDhDM8fjO2BJ83K5qDnKnk9na5YnGN92uqD"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+</div>
+</div>
+<div class="lg:w-1/2">
+<span class="text-primary font-label-caps text-xs block mb-4 uppercase tracking-[0.2em]">INSTRUCTOR PRINCIPAL</span>
+<h2 class="font-headline-lg text-[48px] leading-[1.1] mb-8">Arq. Alexis Guillermo <br/>Albán Guanooluisa</h2>
+<div class="space-y-6 mb-12">
+<p class="font-body-lg text-white font-medium">Arquitecto por la Universidad Tecnológica Indoamérica. Especialista en flujos de trabajo avanzados con IA.</p>
+<p class="text-on-surface-variant text-body-md leading-relaxed">
+                            Su investigación se centra en la democratización tecnológica y la aplicación de IA para el desarrollo sostenible. Con dominio en Revit, Lumion y V-Ray, propone un puente entre la arquitectura tradicional y el futuro generativo.
+                        </p>
+<blockquote class="relative py-8 px-10 border-l-2 border-primary bg-primary/5 rounded-r-xl">
+<span class="material-symbols-outlined absolute top-4 left-4 text-primary/30 text-4xl">format_quote</span>
+<p class="italic text-on-surface italic leading-relaxed">
+                                "Mi misión es que domines el flujo creativo, no solo la herramienta. Que la IA sea tu copiloto, no tu reemplazo."
+                            </p>
+</blockquote>
+</div>
+<div class="flex gap-16">
+<div class="group cursor-default">
+<div class="text-primary font-display-lg text-5xl mb-1 group-hover:scale-105 transition-transform">5+</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-[0.2em]">Años Software</div>
+</div>
+<div class="group cursor-default">
+<div class="text-primary font-display-lg text-5xl mb-1 group-hover:scale-105 transition-transform">IA</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-[0.2em]">Especialista</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing / Registration -->
+<section class="py-section-gap relative overflow-hidden" id="pricing">
+<div class="absolute inset-0 bg-primary/5 -z-10"></div>
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<span class="text-primary font-label-caps text-xs block mb-4 uppercase tracking-[0.2em]">REGISTRO</span>
+<h2 class="font-headline-lg text-4xl">Inversión y Matrícula</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-stretch max-w-5xl mx-auto mb-20">
+<!-- Main Price -->
+<div class="bento-card p-12 relative overflow-hidden rounded-3xl flex flex-col border-primary/20 shadow-xl">
+<div class="absolute top-0 right-0 bg-primary text-on-primary font-label-caps text-[10px] px-6 py-2 uppercase tracking-widest font-bold">ACCESO TOTAL</div>
+<h3 class="font-headline-md text-2xl mb-8">Programa General</h3>
+<div class="mb-12 group cursor-default">
+<p class="text-on-surface-variant text-xs uppercase tracking-widest mb-2 font-bold">Estado del Costo</p>
+<div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-surface-container-high border border-primary/30 group-hover:border-primary transition-colors">
+<span class="text-primary font-bold uppercase tracking-tight text-xl">Por definir</span>
+<span class="px-2 py-1 bg-primary text-on-primary rounded text-[9px] font-bold">PRÓXIMAMENTE</span>
+</div>
+</div>
+<ul class="space-y-5 mb-12 flex-grow">
+<li class="flex items-center gap-4 text-on-surface-variant text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span> 10 Clases Magistrales en vivo
+                        </li>
+<li class="flex items-center gap-4 text-on-surface-variant text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span> Pack de Prompts &amp; Assets Student v2
+                        </li>
+<li class="flex items-center gap-4 text-on-surface-variant text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span> Certificado Digital AAS
+                        </li>
+<li class="flex items-center gap-4 text-on-surface-variant text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span> Grabaciones vitalicias
+                        </li>
+</ul>
+<button class="w-full bg-surface-container-highest border border-white/5 text-on-surface-variant py-5 rounded-xl font-bold flex items-center justify-center gap-3 cursor-not-allowed">
+<span class="material-symbols-outlined text-xl">notifications</span> Notificarme disponibilidad
+                    </button>
+</div>
+<!-- Discounts -->
+<div class="bento-card p-12 rounded-3xl flex flex-col">
+<h3 class="font-headline-md text-2xl mb-10">Beneficios &amp; Descuentos</h3>
+<div class="space-y-8 flex-grow">
+<div class="group p-4 rounded-xl border border-white/5 hover:border-primary/20 transition-all">
+<div class="flex justify-between items-center mb-1">
+<p class="font-bold text-lg">Inscripción Anticipada</p>
+<span class="text-primary font-bold px-3 py-1 bg-primary/10 rounded-lg text-sm">10% OFF</span>
+</div>
+<p class="text-xs text-on-surface-variant">Válido hasta 15 días antes del inicio.</p>
+</div>
+<div class="group p-4 rounded-xl border border-white/5 hover:border-primary/20 transition-all">
+<div class="flex justify-between items-center mb-1">
+<p class="font-bold text-lg">Membresía Estudiante</p>
+<span class="text-primary font-bold px-3 py-1 bg-primary/10 rounded-lg text-sm">5% OFF</span>
+</div>
+<p class="text-xs text-on-surface-variant">Con carné universitario vigente.</p>
+</div>
+<div class="group p-4 rounded-xl border border-white/5 hover:border-primary/20 transition-all">
+<div class="flex justify-between items-center mb-1">
+<p class="font-bold text-lg">Plan Grupal (3+)</p>
+<span class="text-primary font-bold px-3 py-1 bg-primary/10 rounded-lg text-sm">5% OFF</span>
+</div>
+<p class="text-xs text-on-surface-variant">Por cada integrante del grupo.</p>
+</div>
+<div class="p-4 bg-primary/5 rounded-xl border-l-2 border-primary">
+<p class="text-[10px] text-primary font-bold uppercase tracking-widest">* Descuento acumulable máximo permitido: 15%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Transfer Data -->
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-10">
+<h4 class="font-headline-md text-xl">Datos de Pago</h4>
+<p class="text-sm text-on-surface-variant mt-2">Para reservar, envía tu comprobante a nuestro equipo de soporte.</p>
+</div>
+<div class="bento-card rounded-2xl p-10 bg-surface-container-high border border-primary/10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-primary mb-2">
+<span class="material-symbols-outlined">account_balance</span>
+<h5 class="font-bold uppercase tracking-widest text-sm">Banco Pichincha</h5>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<span class="text-on-surface-variant">Titular:</span> <span class="font-bold">Silva Amancha Diego Israel</span>
+<span class="text-on-surface-variant">Cuenta:</span> <span class="font-bold font-label-caps">4887951200</span>
+<span class="text-on-surface-variant">Tipo:</span> <span class="font-bold">Ahorros</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-primary mb-2">
+<span class="material-symbols-outlined">account_balance</span>
+<h5 class="font-bold uppercase tracking-widest text-sm">Banco Guayaquil</h5>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<span class="text-on-surface-variant">Titular:</span> <span class="font-bold">Silva Amancha Diego Israel</span>
+<span class="text-on-surface-variant">Cuenta:</span> <span class="font-bold font-label-caps">50790601</span>
+<span class="text-on-surface-variant">Tipo:</span> <span class="font-bold">Ahorros</span>
+</div>
+</div>
+</div>
+</div>
+<p class="text-center mt-10">
+<a class="inline-flex items-center gap-3 text-primary hover:underline font-bold text-sm" href="https://wa.me/593968213286?text=Hola,%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20curso%20de%20IA%20Aplicada%20a%20la%20Arquitectura." target="_blank">
+<span class="material-symbols-outlined">help_center</span> Consultar proceso de inscripción por WhatsApp
+                    </a>
+</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface-container-lowest border-t border-white/5 py-20 px-margin-desktop">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-16">
+<div class="md:col-span-5">
+<img alt="AAS Logo" class="h-12 object-contain mb-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM5f1PMgpm8Ggy3kUDeiLLuPeJbuPV_mjiIcUrhbhSD5N1ft-1xr9-xqFgpclYP73mHOn7bx99YwmPQ8w6Z60eo5RHN6v5nq3PYeX91M-ucqMrhTN7f_64UYL__rAs0cIvtlSgISjkZouo037iWx_rgq8SjoPyrNL_z5RMePYvWZWE5yzi-IRmI-dElYGIBrUB4vkkxuhPAv--c3pihYV3iZP9RJwehAsDUvO2e82pT89c5PCaCmPFMclQRvY7MoGgDn0ohPOfIQ7y"/>
+<p class="text-on-surface-variant text-sm leading-relaxed max-w-sm mb-10">
+                AAS — Architectural AI Solutions. Formamos la próxima generación de arquitectos digitales mediante el uso ético y avanzado de la inteligencia artificial.
+            </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">share</span>
+</a>
+<a class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">video_library</span>
+</a>
+</div>
+</div>
+<div class="md:col-span-2">
+<h5 class="font-label-caps text-[11px] text-primary uppercase tracking-[0.2em] font-bold mb-6">Contenido</h5>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#syllabus">Temario</a></li>
+<li><a class="hover:text-primary transition-colors" href="#process">Metodología</a></li>
+<li><a class="hover:text-primary transition-colors" href="#tools">Stack</a></li>
+<li><a class="hover:text-primary transition-colors" href="#instructor">Instructor</a></li>
+</ul>
+</div>
+<div class="md:col-span-2">
+<h5 class="font-label-caps text-[11px] text-primary uppercase tracking-[0.2em] font-bold mb-6">Información</h5>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Preguntas Frecuentes</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Términos</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Privacidad</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contacto</a></li>
+</ul>
+</div>
+<div class="md:col-span-3">
+<h5 class="font-label-caps text-[11px] text-primary uppercase tracking-[0.2em] font-bold mb-6">Novedades</h5>
+<p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Suscríbete para recibir noticias sobre nuevas herramientas de IA.</p>
+<div class="flex gap-2">
+<input class="bg-surface-container-high border-none rounded-lg px-4 py-2 text-xs w-full focus:ring-1 focus:ring-primary" placeholder="Tu email" type="email"/>
+<button class="bg-primary text-on-primary p-2 rounded-lg hover:brightness-110 transition-all">
+<span class="material-symbols-outlined block text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">
+<p>© 2026 AAS - ARCHITECTURAL AI SOLUTIONS</p>
+<p>@ia_para_arquitectos_ec</p>
+</div>
+</footer>
+<script>
+    // Intersection Observer for Active States in Nav and Scroll Reveal
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+    };
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+
+    // Add base reveal classes
+    sections.forEach(section => {
+        section.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-[1200ms]', 'ease-out');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Nav active state
+                if(entry.target.hasAttribute('id')) {
+                    const activeId = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${activeId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+                
+                // Scroll reveal animation
+                entry.target.classList.remove('opacity-0', 'translate-y-8');
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+
+</script></body></html>
